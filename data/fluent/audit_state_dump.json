@@ -1,0 +1,4786 @@
+{
+  "Baseline_aoa5": {
+    "cas_file": "Baseline_aoa5.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.161588,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.470851144733839,
+      "x_min_m": 0.0,
+      "x_max_m": 1.633490204811096,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321436762809753,
+      "z_max_m": 0.3401239216327667
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.2,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {
+      "report_children": [
+        "discrete_phase",
+        "efficiency",
+        "flow",
+        "fluxes",
+        "heat_exchanger",
+        "modified_setting_options",
+        "phasic_integrals_enabled",
+        "population_balance",
+        "porosity_weighted_integrals_enabled",
+        "simulation_reports",
+        "surface_integrals",
+        "system",
+        "volume_integrals"
+      ],
+      "forces_children": []
+    }
+  },
+  "Baseline_aoa7": {
+    "cas_file": "Baseline_aoa7.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.161588,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.470851144733839,
+      "x_min_m": 0.0,
+      "x_max_m": 1.633490204811096,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321436762809753,
+      "z_max_m": 0.3401239216327667
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.2,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Baseline_aoa10": {
+    "cas_file": "Baseline_aoa10.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.161588,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.470851144733839,
+      "x_min_m": 0.0,
+      "x_max_m": 1.633490204811096,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321436762809753,
+      "z_max_m": 0.3401239216327667
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.2,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Elliptical_aoa5": {
+    "cas_file": "Elliptical_aoa5.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.150771,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448235044934628,
+      "x_min_m": 0.0,
+      "x_max_m": 1.634555459022522,
+      "y_min_m": -0.9802950620651245,
+      "y_max_m": 0.9936672449111938,
+      "z_min_m": -0.1321210563182831,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.217,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {
+      "report_children": [
+        "discrete_phase",
+        "efficiency",
+        "flow",
+        "fluxes",
+        "heat_exchanger",
+        "modified_setting_options",
+        "phasic_integrals_enabled",
+        "population_balance",
+        "porosity_weighted_integrals_enabled",
+        "simulation_reports",
+        "surface_integrals",
+        "system",
+        "volume_integrals"
+      ],
+      "forces_children": []
+    }
+  },
+  "Elliptical_aoa7": {
+    "cas_file": "Elliptical_aoa7.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.150771,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448235044934628,
+      "x_min_m": 0.0,
+      "x_max_m": 1.634555459022522,
+      "y_min_m": -0.9802950620651245,
+      "y_max_m": 0.9936672449111938,
+      "z_min_m": -0.1321210563182831,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.217,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Elliptical_aoa10": {
+    "cas_file": "Elliptical_aoa10.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.150771,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448235044934628,
+      "x_min_m": 0.0,
+      "x_max_m": 1.634555459022522,
+      "y_min_m": -0.9802950620651245,
+      "y_max_m": 0.9936672449111938,
+      "z_min_m": -0.1321210563182831,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.217,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Taper045_aoa5": {
+    "cas_file": "Taper045_aoa5.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.154173,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448048645659952,
+      "x_min_m": 0.005738007836043835,
+      "x_max_m": 1.6309734582901,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321509480476379,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {
+      "report_children": [
+        "discrete_phase",
+        "efficiency",
+        "flow",
+        "fluxes",
+        "heat_exchanger",
+        "modified_setting_options",
+        "phasic_integrals_enabled",
+        "population_balance",
+        "porosity_weighted_integrals_enabled",
+        "simulation_reports",
+        "surface_integrals",
+        "system",
+        "volume_integrals"
+      ],
+      "forces_children": []
+    }
+  },
+  "Taper045_aoa7": {
+    "cas_file": "Taper045_aoa7.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.154173,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448048645659952,
+      "x_min_m": 0.005738007836043835,
+      "x_max_m": 1.6309734582901,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321509480476379,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Taper045_aoa10": {
+    "cas_file": "Taper045_aoa10.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.154173,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.448048645659952,
+      "x_min_m": 0.005738007836043835,
+      "x_max_m": 1.6309734582901,
+      "y_min_m": -1.0,
+      "y_max_m": 1.0,
+      "z_min_m": -0.1321509480476379,
+      "z_max_m": 0.3400000035762787
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Taper045_Washout3_aoa5": {
+    "cas_file": "Taper045_Washout3_aoa5.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.165235,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.444978357640644,
+      "x_min_m": 0.007271228823810816,
+      "x_max_m": 1.613638997077942,
+      "y_min_m": -1.000759720802307,
+      "y_max_m": 1.000749588012695,
+      "z_min_m": -0.1321431845426559,
+      "z_max_m": 0.3459833860397339
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.93150456565142
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 1.568803369457847
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {
+      "report_children": [
+        "discrete_phase",
+        "efficiency",
+        "flow",
+        "fluxes",
+        "heat_exchanger",
+        "modified_setting_options",
+        "phasic_integrals_enabled",
+        "population_balance",
+        "porosity_weighted_integrals_enabled",
+        "simulation_reports",
+        "surface_integrals",
+        "system",
+        "volume_integrals"
+      ],
+      "forces_children": []
+    }
+  },
+  "Taper045_Washout3_aoa7": {
+    "cas_file": "Taper045_Washout3_aoa7.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.165235,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.444978357640644,
+      "x_min_m": 0.007271228823810816,
+      "x_max_m": 1.613638997077942,
+      "y_min_m": -1.000759720802307,
+      "y_max_m": 1.000749588012695,
+      "z_min_m": -0.1321431845426559,
+      "z_max_m": 0.3459833860397339
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.8658307295438
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 2.193648181292655
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  },
+  "Taper045_Washout3_aoa10": {
+    "cas_file": "Taper045_Washout3_aoa10.cas.h5",
+    "shear_field_info": {
+      "_audit_fx_visc": "x-wall-shear",
+      "_audit_fy_visc": "y-wall-shear",
+      "_audit_fz_visc": "z-wall-shear"
+    },
+    "mesh_parsed": {
+      "total_cells": "",
+      "total_faces": "",
+      "wall_faces": "",
+      "min_ortho_quality": 0.165235,
+      "dom_z_min_m": -1.07899,
+      "dom_z_max_m": 1.28599,
+      "dom_z_span_m": 2.36498
+    },
+    "geom": {
+      "s_wet_m2": 1.444978357640644,
+      "x_min_m": 0.007271228823810816,
+      "x_max_m": 1.613638997077942,
+      "y_min_m": -1.000759720802307,
+      "y_max_m": 1.000749588012695,
+      "z_min_m": -0.1321431845426559,
+      "z_max_m": 0.3459833860397339
+    },
+    "reference_values": {
+      "area": 0.4,
+      "density": 1.225,
+      "enthalpy": 0,
+      "length": 0.21,
+      "pressure": 0,
+      "temperature": 288.16,
+      "yplus": 300,
+      "velocity": 18.0,
+      "viscosity": 1.7894e-05,
+      "ratio_of_specific_heats": 1.4,
+      "zone": "fluid-region-1"
+    },
+    "viscous_model": {
+      "model": "k-omega",
+      "k_omega_model": "sst",
+      "k_omega": {
+        "k_omega_low_re_correction": {
+          "enabled": false
+        },
+        "coefficients": {
+          "a1": 0.31,
+          "alpha_star_inf": 1.0,
+          "alpha_inf": 0.52,
+          "beta_star_inf": 0.09,
+          "k_omega_regime": {
+            "beta_i": 0.075,
+            "tke_prandtl_number": 1.176,
+            "sdr_prandtl_number": 2.0
+          },
+          "k_epsilon_regime": {
+            "beta_i": 0.0828,
+            "tke_prandtl_number": 1.0,
+            "sdr_prandtl_number": 1.168
+          }
+        }
+      },
+      "near_wall_treatment": {
+        "wall_omega_treatment": "correlation"
+      },
+      "transition_model": "none",
+      "options": {
+        "curvature_correction": {
+          "enabled": false
+        },
+        "corner_flow_correction": {
+          "enabled": false
+        },
+        "production_kato_launder_enabled": false,
+        "production_limiter": {
+          "enabled": true,
+          "clip_factor": 10.0
+        }
+      },
+      "turbulence_expert": {
+        "turb_non_newtonian": false,
+        "restore_sst_v61": false
+      },
+      "user_defined_functions": {
+        "turb_visc": "none"
+      }
+    },
+    "velocity_inlets": {
+      "tunnel-xmin": {
+        "name": "tunnel-xmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmin": {
+        "name": "tunnel-zmin",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "velocity_specification_method": "Components",
+          "reference_frame": "Absolute",
+          "initial_gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "coordinate_system": "Cartesian (X, Y, Z)",
+          "velocity_components": [
+            {
+              "option": "value",
+              "value": 17.72653955421974
+            },
+            {
+              "option": "value",
+              "value": 0
+            },
+            {
+              "option": "value",
+              "value": 3.125667198004746
+            }
+          ]
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "turbulent_intensity": 0.01,
+          "turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "pressure_outlets": {
+      "tunnel-xmax": {
+        "name": "tunnel-xmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      },
+      "tunnel-zmax": {
+        "name": "tunnel-zmax",
+        "adjacent_zone": "fluid-region-1",
+        "shadow_zone": "",
+        "momentum": {
+          "backflow_reference_frame": "Absolute",
+          "gauge_pressure": {
+            "option": "value",
+            "value": 0
+          },
+          "pressure_profile_multiplier": 1.0,
+          "backflow_dir_spec_method": "Normal to Boundary",
+          "backflow_pressure_spec": "Total Pressure",
+          "prevent_reverse_flow": false,
+          "radial_equ_pressure_distribution": false,
+          "avg_pressure_spec": false,
+          "target_mass_flow_rate": false
+        },
+        "turbulence": {
+          "turbulence_specification": "Intensity and Viscosity Ratio",
+          "backflow_turbulent_intensity": 0.01,
+          "backflow_turbulent_viscosity_ratio": 5.0
+        }
+      }
+    },
+    "residual_settings": {
+      "equations": {
+        "continuity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "k": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "omega": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "x-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "y-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        },
+        "z-velocity": {
+          "monitor": true,
+          "check_convergence": true,
+          "absolute_criteria": 0.0001
+        }
+      },
+      "options": {
+        "criterion_type": "absolute",
+        "n_save": 1000,
+        "normalize": false,
+        "residual_values": {
+          "scale_residuals": true,
+          "compute_local_scale": false
+        },
+        "print": true,
+        "plot": true,
+        "n_display": 1000
+      },
+      "axes": {
+        "x": {
+          "label": "",
+          "log_scale": false,
+          "number_format": {
+            "format_type": "float",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        },
+        "y": {
+          "label": "",
+          "log_scale": true,
+          "number_format": {
+            "format_type": "exponential",
+            "precision": 0
+          },
+          "auto_range": {
+            "min_auto": true,
+            "max_auto": true
+          },
+          "show_major_gridlines": false,
+          "show_minor_gridlines": false
+        }
+      },
+      "curves": {
+        "continuity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "monte carlo green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "monte carlo green"
+          }
+        },
+        "k": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lavender gray"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lavender gray"
+          }
+        },
+        "omega": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "scarlet red"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "scarlet red"
+          }
+        },
+        "x-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "grayish blue"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "grayish blue"
+          }
+        },
+        "y-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "flush orange"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "flush orange"
+          }
+        },
+        "z-velocity": {
+          "line": {
+            "pattern": "----",
+            "weight": 2,
+            "color": "lime green"
+          },
+          "line_in_file": {
+            "pattern": ""
+          },
+          "marker": {
+            "symbol": ""
+          },
+          "marker_in_file": {
+            "symbol": "(*)",
+            "size": 0.3,
+            "color": "lime green"
+          }
+        }
+      }
+    },
+    "results_api_probe": {}
+  }
+}
