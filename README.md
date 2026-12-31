@@ -36,7 +36,8 @@ I wanted to see how a two-step workflow behaves on normal student hardware (`8 G
 * **Solver convergence at 7°:** V2 was the only wing to hit the $10^{-4}$ residual target at 7°, with a peak-to-peak $\Delta C_L$ of just `0.0008`. The other three kept oscillating during steady iterations. That's a numerical convergence result, not proof of physical flow stability.
 * **Post-solve audit:** I wrote a quick audit script to check inlet velocity vectors, reference values, and force projections across all 12 CFD runs. Breaking down the drag showed that the gap between flow5 and Fluent comes from pressure drag, not viscous skin friction—mostly due to mesh/domain limits and flow5 leaving out fuselage pressure forces.
 
-> \[!IMPORTANT\] **Practical Takeaway:** Across the conditions tested here, **V2 Taper 0.45 + 3° Washout** gave the best drag and $L/D$ numbers at 7°–10° and converged much more cleanly at 7°. Actual stall behavior and stall margin weren't established in this study, and at the 1g cruise point ($C_L = 0.494$), untwisted taper (V1) still slightly leads in flow5.
+> [!IMPORTANT] 
+> **Practical Takeaway:** Across the conditions tested here, **V2 Taper 0.45 + 3° Washout** gave the best drag and $L/D$ numbers at 7°–10° and converged much more cleanly at 7°. Actual stall behavior and stall margin weren't established in this study, and at the 1g cruise point ($C_L = 0.494$), untwisted taper (V1) still slightly leads in flow5.
 
 ---
 
@@ -83,7 +84,8 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 **Why $k\text{-}\omega$ SST?** I chose $k\text{-}\omega$ SST because it handles adverse pressure gradients and boundary-layer separation much better than $k\text{-}\varepsilon$, while avoiding the freestream sensitivity of standard $k\text{-}\omega$. Its automatic $y^+$ wall treatment also makes it a practical fit for our 3-layer prism mesh (`y+ ≈ 23–24`).
 
-> \[!NOTE\] **Comparing flow5 and Fluent:** The two tools don't use the same physics. flow5 interpolates 2D XFOIL polars with natural transition, while Fluent solves fully turbulent 3D RANS—and they handle geometry, viscous drag, and fuselage forces differently. Because of that, the comparison below focuses on trends and design rankings rather than expecting exact numerical matches.
+> [!NOTE] 
+> **Comparing flow5 and Fluent:** The two tools don't use the same physics. flow5 interpolates 2D XFOIL polars with natural transition, while Fluent solves fully turbulent 3D RANS—and they handle geometry, viscous drag, and fuselage forces differently. Because of that, the comparison below focuses on trends and design rankings rather than expecting exact numerical matches.
 
 <br>
 
@@ -120,7 +122,8 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 <br>
 
-> \[!NOTE\] Static margin is computed from the linear $-dC_m/dC_L$ slope about each configuration's `CoG_x`.
+> [!NOTE] 
+> Static margin is computed from the linear $-dC_m/dC_L$ slope about each configuration's `CoG_x`.
 
 ---
 
@@ -153,7 +156,8 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 <br>
 
-> \[!NOTE\] **Matched-lift ($C_L$) check:** Since `3°` washout shifts $\alpha_0$ by `+0.90°`, linearly interpolating $C_D(C_L)$ between 5° and 7° down to **matched $C_L = 0.6123$** shows the gain still holds—`V2 Washout` leads `Baseline` by `+10.1%` $L/D$ (`-9.2%` $C_D$) and `V1 Taper 0.45` by `+5.3%` $L/D$ (`-5.0%` $C_D$), while the `+2.1%` edge over `Ref Elliptical` is within mesh uncertainty.
+> [!NOTE] 
+> **Matched-lift ($C_L$) check:** Since `3°` washout shifts $\alpha_0$ by `+0.90°`, linearly interpolating $C_D(C_L)$ between 5° and 7° down to **matched $C_L = 0.6123$** shows the gain still holds—`V2 Washout` leads `Baseline` by `+10.1%` $L/D$ (`-9.2%` $C_D$) and `V1 Taper 0.45` by `+5.3%` $L/D$ (`-5.0%` $C_D$), while the `+2.1%` edge over `Ref Elliptical` is within mesh uncertainty.
 
 ---
 
@@ -224,4 +228,5 @@ python scripts/plot_4uav_refined.py
 
 ---
 
-> \[!NOTE\] **Project Scope:** This is a student computational study run on a standard laptop with an ANSYS Student license. It's meant for comparing early design trends, not as wind-tunnel-validated performance data.
+> [!NOTE] 
+> **Project Scope:** This is a student computational study run on a standard laptop with an ANSYS Student license. It's meant for comparing early design trends, not as wind-tunnel-validated performance data.
