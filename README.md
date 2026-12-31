@@ -10,9 +10,13 @@
 
 <img src="assets/screenshots/01_uav_planforms_cad.jpeg" alt="Four Fixed-Wing UAV Planforms" width="88%">
 
+<br>
+
 *Four 2.0 m wingspan, 4.0 kg fixed-wing UAV configurations sharing the same fuselage and tail.*
 
 </div>
+
+<br>
 
 ---
 
@@ -22,7 +26,7 @@ In this project, I compared four fixed-wing UAV wing planforms—**Baseline Rect
 
 I wanted to see how a two-step workflow behaves on normal student hardware (`8 GB` RAM, `4` cores, ANSYS Student license):
 
-1. **flow5 (3D Panel Method):** Quick polar sweeps from $\alpha = -4^\circ$ to $7^\circ$–$8^\circ$ to check attached-flow lift, drag, and longitudinal stability.
+1. **flow5 (3D Panel Method):** Quick polar sweeps from $\alpha = -4^\circ$ to $7^\circ\text{–}8^\circ$ to check attached-flow lift, drag, and longitudinal stability.
 2. **ANSYS Fluent (RANS CFD via PyFluent):** An automated 12-case batch at `5°` (cruise), `7°` (separation onset), and `10°` (high-AoA / separated flow) to see how 3D viscous separation changes which wing performs best.
 
 ### Main Takeaways
@@ -40,6 +44,8 @@ I wanted to see how a two-step workflow behaves on normal student hardware (`8 G
 
 All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.400\text{ m}^2$), aspect ratio ($AR = 10.0$), mass ($m = 4.0\text{ kg}$, $C_{L,1g} = 0.494$ at `18 m/s`), **NACA 2412** main wing airfoil, **NACA 0009** tail airfoils, tail volume, and NURBS fuselage. All runs are untrimmed ($\delta_e = 0^\circ$).
 
+<br>
+
 <div align="center">
 
 | Configuration | Span $b$ (m) | Area $S$ (m²) | Root Chord $c_r$ (m) | MAC (m) | Taper $\lambda$ | Tip Twist (°) | `CoG_x` (m) | $S_{\text{wet}}$ (m²) |
@@ -50,6 +56,8 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 | **V2 Taper 0.45 + 3° Washout** | 2.000 | 0.400 | 0.276 | 0.210 | 0.449 | \-3.0 | 0.510 | 1.445 |
 
 </div>
+
+<br>
 
 **Shared NURBS Fuselage:** Length $L = 1.638\text{ m}$, max width `0.1350 m`, max height `0.2249 m`, max cross-sectional area $A_{\max} = 0.012514\text{ m}^2$ ($D_{\text{eq}} = 0.1262\text{ m}$), wetted area $WA = 0.5202\text{ m}^2$, meshed with `518` triangles and `266` quads in flow5.
 
@@ -62,20 +70,26 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 | Setting | flow5 (Panel Method) | ANSYS Fluent (RANS CFD) |
 | --- | --- | --- |
 | **Flow Conditions** | Type 1 Fixed Velocity: $18.0\text{ m/s}$, $\beta = 0^\circ$ | ISA Sea Level: $18.0\text{ m/s}$, $\rho = 1.225\text{ kg/m}^3$, $\mu = 1.7894 \times 10^{-5}\text{ Pa}\cdot\text{s}$ |
-| **Physics / Model** | Uniform triangular panels, thin surfaces, XFOIL 2D polar interpolation | Steady 3D RANS, Coupled solver, $k$-$\omega$ SST (fully turbulent, automatic wall treatment) |
+| **Physics / Model** | Uniform triangular panels, thin surfaces, XFOIL 2D polar interpolation | Steady 3D RANS, Coupled solver, $k\text{-}\omega$ SST (fully turbulent, automatic wall treatment) |
 | **Inlet Turbulence** | Natural transition via XFOIL polars | $TI = 1.0\%$, viscosity ratio $\mu_t/\mu = 5.0$ |
 | **Fuselage** | Karman–Schoenherr friction (`WA = 0.52 m²`, `FF = 1.3`); pressure forces unchecked | Full 3D no-slip wall (`o---_stl_file_---`) resolving pressure + shear |
 | **Mesh** | Thin-surface wing/tail + NURBS fuselage panels | Fault-Tolerant Meshing (FTM), hexcore volume, local wake box, 3 prism layers (`min ortho = 0.151–0.165`) |
-| **Run Schedule** | $\alpha = -4.0^\circ$ to $7.0^\circ$–$8.0^\circ$ (`0.5°` steps) | 2-stage warm-start: `40` iters 1st-order at `5°` → 2nd-order (`150` cap at `5°`/`7°`, `180` cap at `10°`, `1e-4` target) |
+| **Run Schedule** | $\alpha = -4.0^\circ$ to $7.0^\circ\text{–}8.0^\circ$ (`0.5°` steps) | 2-stage warm-start: `40` iters 1st-order at `5°` → 2nd-order (`150` cap at `5°`/`7°`, `180` cap at `10°`, `1e-4` target) |
 | **Runtime** | Seconds per polar | `12` cases in `2.84 hours` (`4` cores, double precision, `8 GB` RAM) |
 
 </div>
 
-**Why $k$-$\omega$ SST?** I chose $k$-$\omega$ SST because it handles adverse pressure gradients and boundary-layer separation much better than $k$-$\varepsilon$, while avoiding the freestream sensitivity of standard $k$-$\omega$. Its automatic $y^+$-insensitive wall treatment also makes it a practical fit for our 3-layer prism mesh (`y+ ≈ 23–24`).
+<br>
+
+**Why $k\text{-}\omega$ SST?** I chose $k\text{-}\omega$ SST because it handles adverse pressure gradients and boundary-layer separation much better than $k\text{-}\varepsilon$, while avoiding the freestream sensitivity of standard $k\text{-}\omega$. Its automatic $y^+$ wall treatment also makes it a practical fit for our 3-layer prism mesh (`y+ ≈ 23–24`).
 
 **Note on comparing flow5 and Fluent:** The two tools don't use the same physics. flow5 interpolates 2D XFOIL polars with natural transition, while Fluent solves fully turbulent 3D RANS—and they handle geometry, viscous drag, and fuselage forces differently. Because of that, the comparison below focuses on trends and design rankings rather than expecting exact numerical matches.
 
-<div align="center"> <table> <tr> <td align="center" width="50%"> <img src="assets/screenshots/02_flow5_setup_and_mesh.jpeg" alt="flow5 3D Panel Mesh" width="100%"><br> <sub><b>flow5 Model:</b> Triangular panel mesh and $C_p$ distribution on the wing, tail, and NURBS fuselage.</sub> </td> <td align="center" width="50%"> <img src="assets/screenshots/03_fluent_ftm_mesh_cutaway.jpeg" alt="Fluent FTM Hexcore Mesh Cutaway" width="100%"><br> <sub><b>Fluent FTM Mesh:</b> Hexcore volume mesh, local refinement box, and 3-layer prism inflation.</sub> </td> </tr> </table> </div>
+<br>
+
+<div align="center"> <table> <tr> <td align="center" width="50%"> <img src="assets/screenshots/02_flow5_setup_and_mesh.jpeg" alt="flow5 3D Panel Mesh" width="100%"><br><br> <sub><b>flow5 Model:</b> Triangular panel mesh and <i>C</i><sub>p</sub> distribution on the wing, tail, and NURBS fuselage.</sub> </td> <td align="center" width="50%"> <img src="assets/screenshots/03_fluent_ftm_mesh_cutaway.jpeg" alt="Fluent FTM Hexcore Mesh Cutaway" width="100%"><br><br> <sub><b>Fluent FTM Mesh:</b> Hexcore volume mesh, local refinement box, and 3-layer prism inflation.</sub> </td> </tr> </table> </div>
+
+<br>
 
 ---
 
@@ -83,7 +97,11 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 ### 1. flow5 Polars vs. Fluent RANS
 
+<br>
+
 <div align="center"> <img src="assets/plots/fig1_polars_flow5_vs_cfd.png" alt="flow5 Polars vs Fluent CFD" width="96%"> </div>
+
+<br>
 
 * **Lift at `5°`:** All four Fluent `5°` cases converged cleanly and matched flow5 $C_L$ within `-5.0%` to `+0.5%`.
 * **Separation above `5°`:** By `7°`, Fluent $C_L$ falls `3.4%–9.2%` below flow5's linear curve while pressure drag climbs fast.
@@ -100,13 +118,19 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 </div>
 
+<br>
+
 > *Static margin is computed from the linear $-dC_m/dC_L$ slope about each configuration's `CoG_x`.*
 
 ---
 
 ### 2. Fluent RANS Relative Performance (Cycle-Averaged)
 
+<br>
+
 <div align="center"> <img src="assets/plots/fig2_relative_gains.png" alt="Fluent Relative L/D and CD Gains vs Baseline" width="96%"> </div>
+
+<br>
 
 <div align="center">
 
@@ -127,7 +151,9 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 </div>
 
-> **Matched-$C_L$ Check:** Since `3°` washout shifts $\alpha_0$ by `+0.90°`, linearly interpolating $C_D(C_L)$ between 5° and 7° down to **matched $C_L = 0.6123$** shows the gain still holds—`V2 Washout` leads `Baseline` by `+10.1%` $L/D$ (`-9.2%` $C_D$) and `V1 Taper 0.45` by `+5.3%` $L/D$ (`-5.0%` $C_D$), while the `+2.1%` edge over `Ref Elliptical` is within mesh uncertainty.
+<br>
+
+> **Matched-lift ($C_L$) check:** Since `3°` washout shifts $\alpha_0$ by `+0.90°`, linearly interpolating $C_D(C_L)$ between 5° and 7° down to **matched $C_L = 0.6123$** shows the gain still holds—`V2 Washout` leads `Baseline` by `+10.1%` $L/D$ (`-9.2%` $C_D$) and `V1 Taper 0.45` by `+5.3%` $L/D$ (`-5.0%` $C_D$), while the `+2.1%` edge over `Ref Elliptical` is within mesh uncertainty.
 
 ---
 
@@ -135,7 +161,11 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 Adding `-3.0°` of linear tip twist lowers the local angle of attack near the wingtips. At $\alpha = 7^\circ$, V2 Washout had much smaller $C_L$ swings during steady-RANS iterations ($\Delta C_L = 0.0008$) than the other three wings, lining up with reduced outboard separation. That said, steady-RANS iteration plots can't prove physical flow steadiness—you'd need time-accurate URANS to confirm that.
 
+<br>
+
 <div align="center"> <img src="assets/plots/fig3_unsteady_suppression_7deg.png" alt="Steady-Solver Convergence at 7 deg" width="95%"> </div>
+
+<br>
 
 ---
 
@@ -143,17 +173,21 @@ Adding `-3.0°` of linear tip twist lowers the local angle of attack near the wi
 
 All 12 `.cas.h5` files were checked with an audit script (`uav_audit_summary.csv`, `audit_state_dump.json`) to make sure the inlet velocity vectors ($\lvert V_\infty \rvert = 18.000\text{ m/s}$ at `5°/7°/10°`), reference values, and body-to-wind-axis force projections were set up right.
 
+<br>
+
 <div align="center"> <img src="assets/plots/fig4_drag_audit_breakdown.png" alt="Drag Decomposition Audit flow5 vs Fluent" width="95%"> </div>
+
+<br>
 
 * **Why Fluent drag is higher than flow5:** At `5°`, Fluent's viscous drag (`0.0148–0.0155`) is actually *lower* than flow5's (`0.0180–0.0184`), so the extra drag is all in **pressure drag** (`cd_press = 0.0354–0.0405` at `5°`).
 * **Known limits (ANSYS Student / 8 GB RAM):**
-  * **Near-wall mesh:** 3 prism layers gave `yplus_avg = 22.7–24.4` (buffer layer). Fluent's $y^+$-insensitive wall treatment handles this numerically, but it hurts absolute separation accuracy at $\mathrm{Re} \approx 2.5 \times 10^5$. Relative rankings are assumed to hold (no 3-mesh GCI study was run).
+  * **Near-wall mesh:** 3 prism layers gave `yplus_avg = 22.7–24.4` (buffer layer). Fluent's automatic $y^+$ wall treatment handles this numerically, but it hurts absolute separation accuracy at $\mathrm{Re} \approx 2.5 \times 10^5$. Relative rankings are assumed to hold (no 3-mesh GCI study was run).
   * **Vertical domain:** `dom_z_span = 2.365 m` (`0.47b` above/below the UAV), which is tighter than the `5–10b` external-aero rule of thumb and affects absolute pressure recovery.
   * **FTM rounding:** Fault-Tolerant Meshing slightly rounded thin wingtips and trailing edges (`Elliptical` span `1.974 m`; `V2 Washout` length `1.606 m` vs. `1.638 m` CAD).
   * **Steady-RANS convergence:** Some 7° and 10° runs didn't hit the `1e-4` residual target, so I averaged them over the final iteration cycles. Iteration averages aren't the same as physical time averages, so treat these as comparative numerical trends rather than fully converged performance numbers.
   * **flow5 simplifications:** Fuselage pressure forces were left unchecked (turning them on in a test check gave an unphysical pitch-up slope on all four wings), wing panels stop at the fuselage width (`~13.4 cm` gap, dropping $e_{\text{ind}}$ to `~0.60`), and `FF = 1.3` overestimates fuselage friction compared to fineness-based `FF = 1.055` (`+0.00123 CD`).
 
-**What I'd improve with more compute:** Switch to a half-span symmetry mesh ($y \ge 0$) to cut cell count in half, expand the domain to $\ge 5b$, use `10–15` prism layers targeting $y^+ \le 1$ with $\gamma$-$\mathrm{Re}_\theta$ SST, and import watertight STEP geometry with separate wall zones (`wing`, `fuselage`, `htail`, `vtail`).
+**What I'd improve with more compute:** Switch to a half-span symmetry mesh ($y \ge 0$) to cut cell count in half, expand the domain to $\ge 5b$, use `10–15` prism layers targeting $y^+ \le 1$ with $\gamma\text{-}\mathrm{Re}_\theta$ SST, and import watertight STEP geometry with separate wall zones (`wing`, `fuselage`, `htail`, `vtail`).
 
 ---
 
