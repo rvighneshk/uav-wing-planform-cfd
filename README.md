@@ -8,7 +8,7 @@
 
 <br>
 
-<img src="assets/screenshots/01_uav_planforms_cad.png" alt="Four Fixed-Wing UAV Planforms" width="88%">
+<img src="assets/screenshots/01_uav_planforms_cad.jpeg" alt="Four Fixed-Wing UAV Planforms" width="88%">
 
 *Four 2.0 m wingspan, 4.0 kg fixed-wing UAV configurations sharing the same fuselage and tail.*
 
@@ -75,7 +75,7 @@ All four UAVs use the same wingspan ($b = 2.000\text{ m}$), wing area ($S = 0.40
 
 **Note on comparing flow5 and Fluent:** The two tools don't use the same physics. flow5 interpolates 2D XFOIL polars with natural transition, while Fluent solves fully turbulent 3D RANS—and they handle geometry, viscous drag, and fuselage forces differently. Because of that, the comparison below focuses on trends and design rankings rather than expecting exact numerical matches.
 
-<div align="center"> <table> <tr> <td align="center" width="50%"> <img src="assets/screenshots/02_flow5_setup_and_mesh.png" alt="flow5 3D Panel Mesh" width="100%"><br> <sub><b>flow5 Model:</b> Triangular panel mesh and $C_p$ distribution on the wing, tail, and NURBS fuselage.</sub> </td> <td align="center" width="50%"> <img src="assets/screenshots/03_fluent_ftm_mesh_cutaway.png" alt="Fluent FTM Hexcore Mesh Cutaway" width="100%"><br> <sub><b>Fluent FTM Mesh:</b> Hexcore volume mesh, local refinement box, and 3-layer prism inflation.</sub> </td> </tr> </table> </div>
+<div align="center"> <table> <tr> <td align="center" width="50%"> <img src="assets/screenshots/02_flow5_setup_and_mesh.jpeg" alt="flow5 3D Panel Mesh" width="100%"><br> <sub><b>flow5 Model:</b> Triangular panel mesh and $C_p$ distribution on the wing, tail, and NURBS fuselage.</sub> </td> <td align="center" width="50%"> <img src="assets/screenshots/03_fluent_ftm_mesh_cutaway.jpeg" alt="Fluent FTM Hexcore Mesh Cutaway" width="100%"><br> <sub><b>Fluent FTM Mesh:</b> Hexcore volume mesh, local refinement box, and 3-layer prism inflation.</sub> </td> </tr> </table> </div>
 
 ---
 
