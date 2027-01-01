@@ -164,9 +164,9 @@ Adding `-3.0°` of tip twist unloads the outer wing sections. At `7°`, `V2 Wash
 
 ---
 
-## Discussion, What Surprised Me & Limitations
+## Discussion & Limitations
 
-### What surprised me: the drag gap wasn't skin friction
+### The drag gap wasn't skin friction
 
 <br>
 
