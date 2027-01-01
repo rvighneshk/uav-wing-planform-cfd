@@ -20,7 +20,7 @@
 
 ---
 
-## Why I Did This Project
+## Motivation
 
 In aerodynamics courses, wing planform trade-offs like taper, elliptical loading, and washout are usually taught through lifting-line theory or quick panel-method sweeps. I wanted to see how well those fast predictions actually hold up once you put a full 3D UAV into RANS CFD—and figure out what kind of automated workflow is realistic on a normal student laptop (`8 GB` RAM, `4` cores, ANSYS Student license).
 
