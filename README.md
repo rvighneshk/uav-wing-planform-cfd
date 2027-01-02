@@ -4,7 +4,7 @@
 
 **Comparing four 2.0 m wing planforms using a 3D panel method and steady RANS CFD at 18 m/s**
 
-[![CFD](https://img.shields.io/badge/CFD-ANSYS%20Fluent%20RANS-FFB71B?style=flat-square&logo=ansys&logoColor=black)](#methodology) [![Panel Method](https://img.shields.io/badge/Panel%20Method-flow5-2B74B9?style=flat-square)](#methodology) [![Automation](https://img.shields.io/badge/Automation-PyFluent%20%7C%20Python-3776AB?style=flat-square&logo=python&logoColor=white)](#automation--repo-structure) [![Turbulence](https://img.shields.io/badge/Turbulence-k--%CF%89%20SST-5C5C5C?style=flat-square)](#methodology) [![Workflow](https://img.shields.io/badge/Workflow-AI%20Assisted-6366F1?style=flat-square)]()
+[![CFD](https://img.shields.io/badge/CFD-ANSYS%20Fluent%20RANS-FFB71B?style=flat-square&logo=ansys&logoColor=black)](#methodology) [![Panel Method](https://img.shields.io/badge/Panel%20Method-flow5-2B74B9?style=flat-square)](#methodology) [![Automation](https://img.shields.io/badge/Automation-PyFluent%20%7C%20Python-3776AB?style=flat-square&logo=python&logoColor=white)](#automation--repo-structure) [![Turbulence](https://img.shields.io/badge/Turbulence-k--%CF%89%20SST-5C5C5C?style=flat-square)](#methodology) [![Workflow](https://img.shields.io/badge/Workflow-AI%20Assisted-6366F1?style=flat-square)]() [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=flat-square)](./LICENSE)
 
 <br>
 
